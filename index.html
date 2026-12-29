@@ -265,7 +265,7 @@ nav .links a.dl{background:var(--acc)}
 <p>Design principles: fairness in turn-taking, motivation and engagement through gamification, transparent AI support, and evidence from classroom studies.</p></div>
 <div class="panel contact"><h3>Contact and collaboration</h3><p>Educators, researchers and institutions interested in using RoboKindle, running a study with it or contributing are welcome to get in touch.</p>
 <p>Email: <a href="mailto:robokindle25@gmail.com">robokindle25@gmail.com</a></p>
-<p>Lead developer: <a href="https://rezaultutul.github.io">Dr. Rezaul Tutul</a></p>
+<p>Lead developer: <a href="https://tutul032.github.io">Dr. Rezaul Tutul</a></p>
 <p>Location: Berlin and Essen, Germany</p></div>
 </div>
 </div></section>
@@ -298,7 +298,7 @@ const pubs=[
 [2025,'Enhancing student engagement and learning outcomes through multimodal robotic interactions','Tutul, Buchem & Jakob · CSEDU 2025','https://doi.org/10.5220/0013353800003932','Best Student Paper'],
 [2023,'Non-verbal sound detection by humanoid educational robots in game-based learning','Buchem, Tutul, Jakob & Pinkwart · MIDI 2023, Springer LNNS','https://doi.org/10.1007/978-3-031-38454-7_16','Best Paper']
 ];
-$('pubs').innerHTML=pubs.map(([y,t,v,d,b])=>`<div class="pub"><div class="yr">${y}</div><div><div class="t">${esc(t)}${b?`<span class="badge">${esc(b)}</span>`:''}</div><div class="v">${esc(v)}</div><a href="${esc(d)}">DOI →</a></div></div>`).join('')+'<p style="color:var(--mute);margin-top:14px">Full list of publications: <a style="color:var(--acc);font-weight:600" href="https://rezaultutul.github.io/#publications">rezaultutul.github.io</a></p>';
+$('pubs').innerHTML=pubs.map(([y,t,v,d,b])=>`<div class="pub"><div class="yr">${y}</div><div><div class="t">${esc(t)}${b?`<span class="badge">${esc(b)}</span>`:''}</div><div class="v">${esc(v)}</div><a href="${esc(d)}">DOI →</a></div></div>`).join('')+'<p style="color:var(--mute);margin-top:14px">Full list of publications: <a style="color:var(--acc);font-weight:600" href="https://tutul032.github.io/#publications">tutul032.github.io</a></p>';
 
 const arch=[
 ['Buzzers and microphone','Learners press buzzers with distinct sounds; the robot\u2019s microphone records the audio stream.'],
@@ -318,9 +318,9 @@ const steps=[
 $('steps').innerHTML=steps.map(([t,p],i)=>`<div class="panel step"><div class="n">${i+1}</div><div><h3>${esc(t)}</h3><p>${esc(p)}</p></div></div>`).join('');
 
 const repos=[
-['Kotlin','PepperQuizAndroid','Quiz app for the robot tablet','https://github.com/rezaultutul/PepperQuizAndroid'],
-['Kotlin','Pepper_soundDetect','Sound detection on the robot','https://github.com/rezaultutul/Pepper_soundDetect'],
-['Kotlin','ChatGpt-with-Pepper-Robot','LLM conversation for the robot','https://github.com/rezaultutul/ChatGpt-with-Pepper-Robot']
+['Kotlin','PepperQuizAndroid','Quiz app for the robot tablet','https://github.com/tutul032/PepperQuizAndroid'],
+['Kotlin','Pepper_soundDetect','Sound detection on the robot','https://github.com/tutul032/Pepper_soundDetect'],
+['Kotlin','ChatGpt-with-Pepper-Robot','LLM conversation for the robot','https://github.com/tutul032/ChatGpt-with-Pepper-Robot']
 ];
 $('repos').innerHTML=repos.map(([l,n,p,u])=>`<a href="${esc(u)}"><small>${esc(l)}</small><b>${esc(n)}</b><p>${esc(p)}</p></a>`).join('');
 
