@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RoboKindle</title>
+<meta name="claude:search" content="A project website for open-source research software for robot-supported learning with humanoid robots. Visitors read about features, the research behind it, how the system works, setup steps, downloads, publications and how to cite it. Deep teal bands with coral accents and an illustrated friendly robot, like an academic software or lab project page.">
+<meta name="description" content="RoboKindle – open-source research software for robot-supported learning: sound-based quiz games, AI quiz generation and soft-skill training with humanoid robots.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#08201f);--alt:light-dark(#eef6f4,#0d2a29);--panel:light-dark(#fff,#123433);--ink:light-dark(#10302f,#e4f1ee);--mute:light-dark(#4d6664,#9fbab6);--teal:#0f3d3e;--acc:#ff6b4a;--mint:#9be3cf;--line:light-dark(#d7e6e2,#1f4644);--chip:light-dark(#e6f3f0,#174240)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.1;margin:0}
+h2{font-size:clamp(28px,4vw,40px);font-weight:800;margin-bottom:10px}
+h2+.lead{color:var(--mute);max-width:70ch;margin:0 0 28px;font-size:17px}
+h3{font-size:18px;font-weight:700}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:68px 0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chips span{background:var(--chip);border-radius:20px;padding:3px 11px;font-size:13px;font-weight:500}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:12px;font-weight:600;text-decoration:none;border:1.5px solid currentColor}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--teal);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:16px;height:62px}
+nav .logo{display:flex;align-items:center;gap:10px;font:800 20px Sora;margin-right:auto;text-decoration:none;white-space:nowrap}
+nav .links{display:flex;gap:2px;overflow-x:auto}
+nav .links a{text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:500;font-size:15px;white-space:nowrap}
+nav .links a:hover,nav .links a:focus-visible{background:#ffffff1f;outline:none}
+nav .links a.dl{background:var(--acc)}
+@media(max-width:760px){nav .logo span{display:none}}
+</style>
+<nav><div class="wrap">
+<a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="8" width="22" height="18" rx="7" fill="#9be3cf"/><circle cx="12" cy="17" r="2.6" fill="#0f3d3e"/><circle cx="20" cy="17" r="2.6" fill="#0f3d3e"/><path d="M16 8V3" stroke="#ff6b4a" stroke-width="2.5" stroke-linecap="round"/><circle cx="16" cy="3" r="2.2" fill="#ff6b4a"/></svg><span>RoboKindle</span></a>
+<div class="links"><a href="#features">Features</a><a href="#research">Research</a><a href="#how">How it works</a><a href="#start">Get started</a><a href="#open">Open source</a><a href="#about">About</a><a class="dl" href="#download">Download</a></div>
+</div></nav>
+
+<style>
+.hero{background:var(--teal);color:#fff;padding:56px 0 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px;align-items:center}
+.hero .tag{display:inline-block;background:#ffffff1a;border:1px solid #ffffff33;border-radius:20px;padding:4px 12px;font-size:14px;margin-bottom:16px}
+.hero h1{font-size:clamp(36px,5.6vw,58px);font-weight:800;line-height:1.04}
+.hero h1 em{font-style:normal;color:var(--mint)}
+.hero p{color:#d6ebe7;font-size:18px;max-width:58ch;margin:18px 0 24px;text-align:justify;hyphens:auto}
+.hero .btn{color:#fff}
+.hero svg.art{width:100%;height:auto;display:block}
+.facts{background:var(--alt)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding-top:28px;padding-bottom:28px}
+.facts strong{display:block;font:800 clamp(28px,4vw,38px)/1 Sora;color:var(--acc)}
+.facts span{font-size:14px;color:var(--mute)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="hero" id="top"><div class="wrap">
+<div style="padding-bottom:48px">
+<span class="tag">Open-source research software · Humboldt-Universität zu Berlin · BHT Berlin</span>
+<h1>Robot-supported learning, <em>built on research</em></h1>
+<p>RoboKindle turns a humanoid robot into a fair, engaging learning companion. It runs sound-based buzzer quizzes with millisecond-accurate first-responder detection, generates quizzes and feedback from your own teaching material with large language models, and supports soft-skill training with multimodal assessment. The software grew out of doctoral research on non-verbal human–robot interaction and has been evaluated in university classroom studies.</p>
+<div class="btns">
+<a class="btn p" href="#download"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg>Download</a>
+<a class="btn" href="#research">Read the research</a>
+<a class="btn" href="#open"><svg class="ico" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-2-12-4 14"/></svg>Source code</a>
+</div>
+</div>
+<svg class="art" viewBox="0 0 520 440" role="img" aria-label="Illustration: a friendly robot hosting a buzzer quiz, with sound waves from three buzzers reaching its microphone">
+<circle cx="300" cy="250" r="200" fill="#145152"/>
+<circle cx="300" cy="250" r="140" fill="#1a6162"/>
+<g>
+<rect x="232" y="104" width="136" height="104" rx="44" fill="#f4fbf9"/>
+<rect x="252" y="128" width="96" height="56" rx="26" fill="#0f3d3e"/>
+<circle cx="280" cy="156" r="9" fill="#9be3cf"/><circle cx="320" cy="156" r="9" fill="#9be3cf"/>
+<path d="M300 104V80" stroke="#f4fbf9" stroke-width="6" stroke-linecap="round"/><circle cx="300" cy="74" r="9" fill="#ff6b4a"/>
+<rect x="246" y="216" width="108" height="140" rx="30" fill="#f4fbf9"/>
+<rect x="266" y="236" width="68" height="50" rx="8" fill="#0f3d3e"/>
+<text x="300" y="258" text-anchor="middle" font-family="Sora,sans-serif" font-size="13" font-weight="700" fill="#9be3cf">Q 3/10</text>
+<rect x="276" y="266" width="48" height="8" rx="4" fill="#ff6b4a"/>
+<path d="M246 246c-30 10-44 36-46 62" stroke="#f4fbf9" stroke-width="18" stroke-linecap="round" fill="none"/>
+<path d="M354 246c30 10 44 36 46 62" stroke="#f4fbf9" stroke-width="18" stroke-linecap="round" fill="none"/>
+<circle cx="300" cy="306" r="7" fill="#9be3cf"/>
+<rect x="262" y="356" width="76" height="22" rx="11" fill="#d7ebe6"/>
+</g>
+<g fill="none" stroke="#9be3cf" stroke-width="3" stroke-linecap="round" opacity=".9">
+<path d="M120 330q30-30 60-12"/><path d="M110 312q42-44 86-18"/>
+<path d="M300 420q0-24 0-30"/><path d="M286 424q14-22 28 0"/>
+<path d="M480 330q-30-30-60-12"/><path d="M490 312q-42-44-86-18"/>
+</g>
+<g>
+<ellipse cx="96" cy="372" rx="38" ry="12" fill="#0b2e2f"/><rect x="62" y="346" width="68" height="26" rx="10" fill="#ff6b4a"/><ellipse cx="96" cy="346" rx="30" ry="9" fill="#ff8f75"/>
+<ellipse cx="504" cy="372" rx="38" ry="12" fill="#0b2e2f"/><rect x="470" y="346" width="68" height="26" rx="10" fill="#9be3cf"/><ellipse cx="504" cy="346" rx="30" ry="9" fill="#c6f1e5"/>
+</g>
+<g font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#f4fbf9">
+<rect x="12" y="250" width="132" height="30" rx="15" fill="#ffffff1f"/><text x="78" y="270" text-anchor="middle">First: Team A · 12 ms</text>
+<rect x="392" y="200" width="118" height="30" rx="15" fill="#ffffff1f"/><text x="451" y="220" text-anchor="middle">Fair turn-taking</text>
+</g>
+</svg>
+</div></header>
+<div class="facts"><div class="wrap">
+<div><strong>196</strong><span>participants in classroom studies</span></div>
+<div><strong>15+</strong><span>peer-reviewed publications</span></div>
+<div><strong>2</strong><span>best paper awards (MIDI 2023, CSEDU 2025)</span></div>
+<div><strong>ms</strong><span>level fairness in first-responder detection</span></div>
+</div></div>
+
+<style>
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.feat{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px}
+.feat .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--chip);color:var(--teal)}
+:root[data-theme=dark] .feat .ic{color:var(--mint)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .feat .ic{color:var(--mint)}}
+.feat .ic svg{width:28px;height:28px}
+.feat p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.feat ul{margin:10px 0 0;padding-left:18px;font-size:15px}.feat li{margin:4px 0}
+@media(max-width:860px){.fgrid{grid-template-columns:1fr}}
+</style>
+<section id="features"><div class="wrap">
+<h2>What RoboKindle does</h2>
+<p class="lead">Four groups of functions, designed for teachers, trainers and researchers who work with humanoid robots in real classrooms.</p>
+<div class="fgrid" id="fgrid"></div>
+</div></section>
+
+<style>
+#research{background:var(--alt)}
+.rq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:28px}
+.rq .panel{border-top:5px solid var(--acc)}
+.rq .panel:nth-child(2){border-top-color:var(--teal)}
+.rq p{margin:8px 0 0;color:var(--mute);font-size:15px}
+.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 32px}
+.modes div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;font-weight:600;font-size:15px}
+.modes small{display:block;color:var(--mute);font-weight:500;margin-top:4px}
+.modes b{color:var(--acc)}
+.pub{display:grid;grid-template-columns:62px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.pub .yr{font:800 20px Sora;color:var(--acc)}
+.pub .t{font-weight:600}.pub .v{color:var(--mute);font-size:15px}
+.pub a{color:var(--acc);font-weight:600;font-size:14px}
+.badge{display:inline-block;font-size:12px;font-weight:600;background:var(--acc);color:#fff;border-radius:10px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+@media(max-width:860px){.rq{grid-template-columns:1fr}.modes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="research"><div class="wrap">
+<h2>The research behind it</h2>
+<p class="lead">RoboKindle is the research software of the doctoral project "Sound Classification for Non-Verbal Human–Robot Interaction" (Humboldt-Universität zu Berlin, 2026), developed in the Communication Lab at Berliner Hochschule für Technik.</p>
+<div class="rq">
+<div class="panel"><h3>Fair turn-taking by sound</h3><p>Learners answer by pressing physical buzzers. A single microphone on the robot detects which buzzer sounded first, at millisecond resolution, even when presses are nearly simultaneous and the classroom is noisy.</p></div>
+<div class="panel"><h3>Signal processing and machine learning</h3><p>Cross-correlation and dynamic template adaptation are compared with Random Forest and CRNN models for sound classification, distance estimation and sound-order detection on real robot hardware.</p></div>
+<div class="panel"><h3>Effects on learners</h3><p>Controlled classroom studies measured motivation, engagement, enjoyment and technology acceptance, comparing multimodal feedback with verbal-only feedback and sound input with touch input.</p></div>
+</div>
+<h3 style="margin-bottom:12px">Built-in experimental conditions</h3>
+<div class="modes">
+<div><b>A/B</b> Verbal vs. touch answers<small>Compare input methods</small></div>
+<div><b>A/B</b> Sound-driven vs. sequential turns<small>Compare turn-taking</small></div>
+<div><b>A/B</b> With vs. without melody cues<small>Compare audio cues</small></div>
+<div><b>A/B</b> Multimodal vs. verbal-only feedback<small>Compare feedback styles</small></div>
+</div>
+<h3 style="margin-bottom:4px">Key publications</h3>
+<div id="pubs"></div>
+</div></section>
+
+<style>
+.arch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;align-items:stretch;margin-bottom:8px}
+.node{background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:20px;position:relative}
+.node .n{font:800 14px Sora;color:#fff;background:var(--teal);border-radius:50%;width:30px;height:30px;display:grid;place-items:center;margin-bottom:10px}
+.node p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.arch .node+.node{margin-left:28px}
+.arch .node+.node::before{content:"";position:absolute;left:-26px;top:50%;width:24px;height:2px;background:var(--acc)}
+.arch .node+.node::after{content:"";position:absolute;left:-8px;top:calc(50% - 5px);border:6px solid transparent;border-left-color:var(--acc)}
+@media(max-width:900px){.arch{grid-template-columns:1fr}.arch .node+.node{margin-left:0;margin-top:22px}.arch .node+.node::before{left:50%;top:-20px;width:2px;height:18px}.arch .node+.node::after{left:calc(50% - 5px);top:-8px;border-left-color:transparent;border-top-color:var(--acc)}}
+</style>
+<section id="how"><div class="wrap">
+<h2>How it works</h2>
+<p class="lead">A desktop application controls the session; an Android app runs on the robot's chest tablet. Both connect over the local network.</p>
+<div class="arch" id="arch"></div>
+</div></section>
+
+<style>
+#start{background:var(--alt)}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px}
+.step .n{width:44px;height:44px;border-radius:50%;background:var(--acc);color:#fff;font:800 18px Sora;display:grid;place-items:center}
+.step p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.req{margin-top:18px}
+.req ul{margin:8px 0 0;padding-left:18px;color:var(--mute)}
+@media(max-width:860px){.steps{grid-template-columns:1fr}}
+</style>
+<section id="start"><div class="wrap">
+<h2>Get started</h2>
+<p class="lead">Set up a buzzer quiz with a Pepper robot in five steps.</p>
+<div class="steps" id="steps"></div>
+<div class="panel req"><h3>Requirements</h3><ul>
+<li>Pepper humanoid robot with its chest tablet (Android); the architecture is designed to extend to further robots.</li>
+<li>Windows PC on the same network as the robot.</li>
+<li>Physical buzzer buttons with distinct sounds for the buzzer quiz mode.</li>
+<li>Your own OpenAI API key for AI quiz generation, content chat and feedback generation.</li>
+</ul></div>
+</div></section>
+
+<style>
+.dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.dl .panel{display:flex;flex-direction:column;gap:10px;border-left:6px solid var(--acc)}
+.dl .panel:nth-child(2){border-left-color:var(--teal)}
+.dl p{margin:0;color:var(--mute);font-size:15px}
+.dl .btn{align-self:flex-start;margin-top:auto}
+@media(max-width:760px){.dl{grid-template-columns:1fr}}
+</style>
+<section id="download"><div class="wrap">
+<h2>Download</h2>
+<p class="lead">Install the desktop application on your computer and the Android app on the robot's tablet, then connect them.</p>
+<div class="dl">
+<div class="panel"><h3>RoboKindle Desktop (Windows)</h3><p>Session control, quiz and exam management, AI content generation, robot control, recording and assessment reports.</p><a class="btn p" href="https://drive.google.com/uc?export=download&amp;id=1gY1EHvxKLNcEoRlKBvPVAM_e1GkpvpQl"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg>Download for Windows</a></div>
+<div class="panel"><h3>RoboKindle Android app (robot tablet)</h3><p>Runs on Pepper's chest tablet: shows questions, scores and feedback, captures sound and touch answers, and talks to the desktop app.</p><a class="btn p" href="https://drive.google.com/uc?export=download&amp;id=1Ta7nzJAfxK__kjdCPxGPJJ2O6Cr_h4oH"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg>Download APK</a></div>
+</div>
+</div></section>
+
+<style>
+#open{background:var(--teal);color:#fff}
+#open .lead{color:#cfe6e2}
+.repos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.repos a{display:block;background:#ffffff12;border:1px solid #ffffff2b;border-radius:14px;padding:18px;text-decoration:none}
+.repos a:hover,.repos a:focus-visible{background:#ffffff22;outline:none}
+.repos small{display:block;color:var(--mint);font-weight:600;margin-bottom:4px}
+.repos p{margin:6px 0 0;color:#cfe6e2;font-size:14px}
+.cite{background:#0a2a2b;border-radius:14px;padding:20px;position:relative}
+.cite pre{margin:0;overflow-x:auto;font:13px/1.55 ui-monospace,Consolas,monospace;color:#d6ebe7;white-space:pre}
+.copy{position:absolute;top:12px;right:12px;min-height:40px;padding:0 14px;border-radius:10px;border:1.5px solid #ffffff55;background:none;color:#fff;font:600 14px Inter;cursor:pointer}
+.copy:focus-visible{outline:3px solid var(--acc)}
+@media(max-width:860px){.repos{grid-template-columns:1fr}}
+</style>
+<section id="open"><div class="wrap">
+<h2>Open source and citation</h2>
+<p class="lead">RoboKindle is developed openly so that other researchers and educators can use, inspect and extend it. Its components are published on GitHub. If you use RoboKindle in your research, please cite the system paper.</p>
+<div class="repos" id="repos"></div>
+<div class="cite"><button class="copy" id="copy" type="button">Copy BibTeX</button><pre id="bib">@article{tutul2025robokindle,
+  author  = {Tutul, Rezaul and Pinkwart, Niels},
+  title   = {Design and Evaluation of a Sound-Driven Robot Quiz System with
+             Fair First-Responder Detection and Gamified Multimodal Feedback},
+  journal = {Robotics},
+  volume  = {14},
+  number  = {9},
+  pages   = {123},
+  year    = {2025},
+  doi     = {10.3390/robotics14090123}
+}</pre></div>
+</div></section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px}
+.about p{color:var(--mute);margin:8px 0 0}
+.contact a{color:var(--acc);font-weight:600}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+</style>
+<section id="about"><div class="wrap">
+<h2>About</h2>
+<div class="about">
+<div class="panel"><h3>Origin and team</h3><p>RoboKindle began as a robot-led buzzer quiz experiment in the Communication Lab at Berliner Hochschule für Technik and became the research software of a doctoral project at Humboldt-Universität zu Berlin. It is developed and maintained by Dr. Rezaul Tutul, founder and lead developer, whose research covers sound classification, human–robot interaction and embedded AI. The underlying research was supervised by Prof. Dr. Niels Pinkwart (HU Berlin), Prof. Dr. Ilona Buchem and Prof. Dr. André Jakob (BHT Berlin).</p>
+<p>Design principles: fairness in turn-taking, motivation and engagement through gamification, transparent AI support, and evidence from classroom studies.</p></div>
+<div class="panel contact"><h3>Contact and collaboration</h3><p>Educators, researchers and institutions interested in using RoboKindle, running a study with it or contributing are welcome to get in touch.</p>
+<p>Email: <a href="mailto:robokindle25@gmail.com">robokindle25@gmail.com</a></p>
+<p>Lead developer: <a href="https://rezaultutul.github.io">Dr. Rezaul Tutul</a></p>
+<p>Location: Berlin and Essen, Germany</p></div>
+</div>
+</div></section>
+<footer style="background:#0a2a2b;color:#9fbab6;text-align:center;padding:20px;font-size:14px">© 2026 RoboKindle · Research software from Humboldt-Universität zu Berlin and Berliner Hochschule für Technik</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const ic={
+robot:'<rect x="5" y="7" width="14" height="11" rx="4"/><circle cx="9.5" cy="12.5" r="1.2"/><circle cx="14.5" cy="12.5" r="1.2"/><path d="M12 7V4M3 12h2m14 0h2"/>',
+chart:'<path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/>',
+spark:'<path d="M12 3l2.2 5.3L20 10l-5.8 1.7L12 17l-2.2-5.3L4 10l5.8-1.7z"/><path d="M19 17l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>',
+sliders:'<path d="M4 6h10m4 0h2M4 12h4m4 0h8M4 18h12m4 0h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>'
+};
+const feats=[
+['robot','Robot control and live interaction','Operate the robot from the desktop and talk to it in real time.',['Real-time robot status, commands and control actions','Two-way voice conversation through a wireless microphone and live text chat','Remote navigation with an external camera','Sequential drag-and-drop programming of robot behaviour without code']],
+['spark','AI quiz and content generation','Create learning material from your own sources with large language models, using your own OpenAI key.',['Quiz generation from documents, PDFs and slides by subject, lecture, topic and difficulty','Content-grounded chat: the robot answers only from uploaded material','Generated positive and negative feedback for answers','Quiz library with search and editing, and an exam builder']],
+['chart','Soft-skill training and assessment','Practise interviews and workplace scenarios with the robot and review them objectively.',['Training questions generated from scenario, role, company profile and difficulty','Audio and video recording of training sessions','Assessment in five dimensions: attention, calmness, enthusiasm, engagement and relevance','Per-question charts, face-mesh and pose overlay, and PDF reports']],
+['sliders','Quiz settings and experimental modes','Configure every session for teaching or for controlled studies.',['Time per question, badge thresholds, practice and test modes','Answer input by sound buzzer, touch or voice','Feedback styles from verbal-only to multimodal','Built-in A/B conditions for comparative experiments']]
+];
+$('fgrid').innerHTML=feats.map(([i,t,p,l])=>`<div class="panel feat"><div class="ic"><svg class="ico" viewBox="0 0 24 24">${ic[i]}</svg></div><div><h3>${esc(t)}</h3><p>${esc(p)}</p><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`).join('');
+
+const pubs=[
+[2025,'Design and evaluation of a sound-driven robot quiz system with fair first-responder detection and gamified multimodal feedback','Tutul & Pinkwart · Robotics 14(9), 123','https://doi.org/10.3390/robotics14090123','System paper'],
+[2025,'A dynamic template adaptation approach for noise-robust sound classification and distance determination in single-channel audio','Tutul, Jakob & Buchem · IJSTEM 5(1), 22–41','https://doi.org/10.53378/ijstem.353154',''],
+[2025,'Millisecond-level sound order classification via amplitude-filtered random forest for human-robot interaction','Tutul, Buchem, Jakob & Pinkwart · IEEE ACDSA 2025','https://doi.org/10.1109/acdsa65407.2025.11166423',''],
+[2026,'Technology acceptance in university robot-supported quiz-based learning: verbal-only versus multimodal feedback with sound input','Tutul, Buchem, Jakob & Pinkwart · IEEE Access 14, 956–965','https://doi.org/10.1109/access.2025.3648556',''],
+[2025,'Evaluating intrinsic motivation in robot-supported quiz-based learning','Tutul, Buchem, Jakob & Pinkwart · Acta Informatica Pragensia 15(1), 109–125','https://doi.org/10.18267/j.aip.292',''],
+[2025,'Enhancing student engagement and learning outcomes through multimodal robotic interactions','Tutul, Buchem & Jakob · CSEDU 2025','https://doi.org/10.5220/0013353800003932','Best Student Paper'],
+[2023,'Non-verbal sound detection by humanoid educational robots in game-based learning','Buchem, Tutul, Jakob & Pinkwart · MIDI 2023, Springer LNNS','https://doi.org/10.1007/978-3-031-38454-7_16','Best Paper']
+];
+$('pubs').innerHTML=pubs.map(([y,t,v,d,b])=>`<div class="pub"><div class="yr">${y}</div><div><div class="t">${esc(t)}${b?`<span class="badge">${esc(b)}</span>`:''}</div><div class="v">${esc(v)}</div><a href="${esc(d)}">DOI →</a></div></div>`).join('')+'<p style="color:var(--mute);margin-top:14px">Full list of publications: <a style="color:var(--acc);font-weight:600" href="https://rezaultutul.github.io/#publications">rezaultutul.github.io</a></p>';
+
+const arch=[
+['Buzzers and microphone','Learners press buzzers with distinct sounds; the robot\u2019s microphone records the audio stream.'],
+['Sound perception','Real-time detection identifies which buzzer sounded first and which team it belongs to.'],
+['Desktop app','Runs the quiz logic, generates content and feedback with an LLM, and records the session.'],
+['Robot and tablet','The robot speaks, gestures and shows questions, scores and feedback on its tablet.']
+];
+$('arch').innerHTML=arch.map(([t,p],i)=>`<div class="node"><div class="n">${i+1}</div><h3>${esc(t)}</h3><p>${esc(p)}</p></div>`).join('');
+
+const steps=[
+['Install the desktop app','Download RoboKindle Desktop and install it on a Windows PC.'],
+['Install the tablet app','Install the Android app on the robot\u2019s chest tablet and open it.'],
+['Connect both apps','Put the PC and the robot on the same network and connect the desktop app to the tablet app.'],
+['Place the buzzers','Place the buzzer buttons at equal distance from the robot\u2019s microphone so that every team has the same sound travel time.'],
+['Create a quiz and start','Generate or select a quiz, choose the mode and feedback style, and start the session.']
+];
+$('steps').innerHTML=steps.map(([t,p],i)=>`<div class="panel step"><div class="n">${i+1}</div><div><h3>${esc(t)}</h3><p>${esc(p)}</p></div></div>`).join('');
+
+const repos=[
+['Kotlin','PepperQuizAndroid','Quiz app for the robot tablet','https://github.com/rezaultutul/PepperQuizAndroid'],
+['Kotlin','Pepper_soundDetect','Sound detection on the robot','https://github.com/rezaultutul/Pepper_soundDetect'],
+['Kotlin','ChatGpt-with-Pepper-Robot','LLM conversation for the robot','https://github.com/rezaultutul/ChatGpt-with-Pepper-Robot']
+];
+$('repos').innerHTML=repos.map(([l,n,p,u])=>`<a href="${esc(u)}"><small>${esc(l)}</small><b>${esc(n)}</b><p>${esc(p)}</p></a>`).join('');
+
+$('copy').addEventListener('click',async()=>{const b=$('copy');try{await navigator.clipboard.writeText($('bib').textContent);b.textContent='Copied'}catch(e){b.textContent='Select and copy'}setTimeout(()=>b.textContent='Copy BibTeX',2000)});
+}
+</script>
+</body>
+</html>
